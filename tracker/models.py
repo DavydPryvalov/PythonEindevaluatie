@@ -19,4 +19,5 @@ class Exercise:
         self.reps = reps
         self.weight = weight
         
-    
+    def total_volume(self):
+        return self.sets * self.reps * self.weight
