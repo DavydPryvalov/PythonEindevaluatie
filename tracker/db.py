@@ -98,3 +98,26 @@ def delete_workout(db_path, workout_id):
     conn.commit()
     conn.close()
     return deleted > 0
+
+def add_exercise(db_path, exercise):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO exercises (workout_id, name, sets, reps, weight)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            exercise.workout_id,
+            exercise.name,
+            exercise.sets,
+            reps,
+            weight,
+        ),
+    )
+    exercise.id = cursor.lastrowid
+
+    conn.commit()
+    conn.close()
+    return exercise.id
