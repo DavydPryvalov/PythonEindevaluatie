@@ -40,3 +40,36 @@ def init_db(db_path):
 
     conn.commit()
     conn.close()
+    
+#workout toevoegen
+def add_workout(db_path, workout):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO workouts (date, title, notes) VALUES (?, ?, ?)",
+        (workout.date, workout.title, workout.notes),
+    )
+    workout.id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return workout.id
+
+#al workout terugkrijgen
+def get_all_workouts(db_path):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT id, date, title, notes FROM workouts ORDER BY date DESC, id DESC")
+    rows = cursor.fetchall()
+    conn.close()
+
+    workouts = []
+    for row in rows:
+        item = Workout(
+            date=row[1],
+            title=row[2],
+            notes=row[3],
+            workout_id=row[0],
+        )
+        workouts.append(item)
+    return workouts
