@@ -73,3 +73,17 @@ def get_all_workouts(db_path):
         )
         workouts.append(item)
     return workouts
+
+def update_workout_notes(db_path, workout_id, new_notes):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "UPDATE workouts SET notes = ? WHERE id = ?",
+        (new_notes, workout_id),
+    )
+    updated = cursor.rowcount
+
+    conn.commit()
+    conn.close()
+    return updated > 0
