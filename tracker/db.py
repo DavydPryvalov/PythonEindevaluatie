@@ -112,8 +112,8 @@ def add_exercise(db_path, exercise):
             exercise.workout_id,
             exercise.name,
             exercise.sets,
-            reps,
-            weight,
+            exercise.reps,
+            exercise.weight,
         ),
     )
     exercise.id = cursor.lastrowid
