@@ -87,3 +87,14 @@ def update_workout_notes(db_path, workout_id, new_notes):
     conn.commit()
     conn.close()
     return updated > 0
+
+def delete_workout(db_path, workout_id):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM workouts WHERE id = ?", (workout_id,))
+    deleted = cursor.rowcount
+
+    conn.commit()
+    conn.close()
+    return deleted > 0
