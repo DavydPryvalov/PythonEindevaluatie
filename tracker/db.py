@@ -121,3 +121,32 @@ def add_exercise(db_path, exercise):
     conn.commit()
     conn.close()
     return exercise.id
+
+def get_exercises_for_workout(db_path, workout_id):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT id, workout_id, name, sets, reps, weight
+        FROM exercises
+        WHERE workout_id = ?
+        ORDER BY id ASC
+        """,
+        (workout_id,),
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    exercises = []
+    for row in rows:
+        item = Exercise(
+            workout_id=row[1],
+            name=row[2],
+            sets=row[3],
+            reps=row[4],
+            weight=row[5],
+            exercise_id=row[0],
+        )
+        exercises.append(item)
+    return exercises
