@@ -183,3 +183,21 @@ def find_exercises_by_name(db_path, query):
         }
         results.append(record)
     return results
+
+def update_exercise(db_path, exercise_id, sets, reps, weight):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        UPDATE exercises
+        SET sets = ?, reps = ?, weight = ?
+        WHERE id = ?
+        """,
+        (sets, reps, weight, exercise_id),
+    )
+    updated = cursor.rowcount
+
+    conn.commit()
+    conn.close()
+    return updated > 0
