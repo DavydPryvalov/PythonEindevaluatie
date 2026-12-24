@@ -150,3 +150,36 @@ def get_exercises_for_workout(db_path, workout_id):
         )
         exercises.append(item)
     return exercises
+
+def find_exercises_by_name(db_path, query):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    pattern = "%" + query + "%"
+    cursor.execute(
+        """
+        SELECT e.id, e.workout_id, e.name, e.sets, e.reps, e.weight, w.date, w.title
+        FROM exercises e
+        JOIN workouts w ON e.workout_id = w.id
+        WHERE LOWER(e.name) LIKE LOWER(?)
+        ORDER BY w.date ASC, e.id ASC
+        """,
+        (pattern,),
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    results = []
+    for row in rows:
+        record = {
+            "exercise_id": row[0],
+            "workout_id": row[1],
+            "name": row[2],
+            "sets": row[3],
+            "reps": row[4],
+            "weight": row[5],
+            "date": row[6],
+            "workout_title": row[7],
+        }
+        results.append(record)
+    return results
