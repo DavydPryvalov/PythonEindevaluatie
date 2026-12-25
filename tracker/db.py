@@ -201,3 +201,14 @@ def update_exercise(db_path, exercise_id, sets, reps, weight):
     conn.commit()
     conn.close()
     return updated > 0
+
+def delete_exercise(db_path, exercise_id):
+    conn = get_connection(db_path)
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM exercises WHERE id = ?", (exercise_id,))
+    deleted = cursor.rowcount
+
+    conn.commit()
+    conn.close()
+    return deleted > 0
