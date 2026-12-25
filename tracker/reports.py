@@ -15,3 +15,31 @@ def get_unique_exercise_names(db_path):
     result = list(names)
     result.sort()
     return result
+
+def calculate_exercise_stats(records):
+    if not records:
+        return {
+            "sessions": 0,
+            "max_weight": 0,
+            "total_volume": 0,
+            "latest_weight": 0,
+        }
+
+    max_weight = 0
+    total_volume = 0
+
+    for row in records:
+        weight = row["weight"]
+        volume = row["sets"] * row["reps"] * weight
+        if weight > max_weight:
+            max_weight = weight
+        total_volume = total_volume + volume
+
+    latest_weight = records[-1]["weight"]
+
+    return {
+        "sessions": len(records),
+        "max_weight": max_weight,
+        "total_volume": round(total_volume, 1),
+        "latest_weight": latest_weight,
+    }
