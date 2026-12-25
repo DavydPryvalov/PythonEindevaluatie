@@ -43,3 +43,58 @@ def calculate_exercise_stats(records):
         "total_volume": round(total_volume, 1),
         "latest_weight": latest_weight,
     }
+
+
+def export_workouts_csv(db_path, output_path):
+    folder = os.path.dirname(output_path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+
+    workouts = get_all_workouts(db_path)
+
+    with open(output_path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, delimiter=";")
+        writer.writerow([
+            "workout_id",
+            "date",
+            "workout_title",
+            "notes",
+            "exercise_id",
+            "exercise_name",
+            "sets",
+            "reps",
+            "weight",
+            "total_volume",
+        ])
+
+        for workout in workouts:
+            exercises = get_exercises_for_workout(db_path, workout.id)
+            if not exercises:
+                writer.writerow([
+                    workout.id,
+                    workout.date,
+                    workout.title,
+                    workout.notes,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    0,
+                ])
+            else:
+                for ex in exercises:
+                    writer.writerow([
+                        workout.id,
+                        workout.date,
+                        workout.title,
+                        workout.notes,
+                        ex.id,
+                        ex.name,
+                        ex.sets,
+                        ex.reps,
+                        ex.weight,
+                        round(ex.total_volume(), 1),
+                    ])
+
+    return output_path
