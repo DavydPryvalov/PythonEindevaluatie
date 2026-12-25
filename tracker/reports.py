@@ -98,3 +98,37 @@ def export_workouts_csv(db_path, output_path):
                     ])
 
     return output_path
+
+
+def export_progress_csv(db_path, exercise_name, output_path):
+    folder = os.path.dirname(output_path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+
+    records = find_exercises_by_name(db_path, exercise_name)
+
+    with open(output_path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, delimiter=";")
+        writer.writerow([
+            "date",
+            "workout_title",
+            "exercise_name",
+            "sets",
+            "reps",
+            "weight",
+            "total_volume",
+        ])
+
+        for row in records:
+            volume = row["sets"] * row["reps"] * row["weight"]
+            writer.writerow([
+                row["date"],
+                row["workout_title"],
+                row["name"],
+                row["sets"],
+                row["reps"],
+                row["weight"],
+                round(volume, 1),
+            ])
+
+    return output_path
