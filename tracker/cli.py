@@ -17,3 +17,12 @@ from tracker.reports import (
     export_workouts_csv,
     get_unique_exercise_names,
 )
+
+def read_int(prompt):
+    while True:
+        raw = input(prompt).strip()
+        try:
+            return int(raw)
+        except ValueError:
+            print("Enter a valid integer.")
+
