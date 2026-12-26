@@ -26,3 +26,10 @@ def read_int(prompt):
         except ValueError:
             print("Enter a valid integer.")
 
+def read_float(prompt):
+    while True:
+        raw = input(prompt).strip().replace(",", ".")
+        try:
+            return float(raw)
+        except ValueError:
+            print("Enter a valid number.")
