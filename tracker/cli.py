@@ -33,3 +33,16 @@ def read_float(prompt):
             return float(raw)
         except ValueError:
             print("Enter a valid number.")
+            
+def handle_add_workout(db_path):
+    date = input("Date (YYYY-MM-DD): ").strip()
+    title = input("Workout title: ").strip()
+    notes = input("Notes (optional): ").strip()
+
+    if not date or not title:
+        print("Date and title are required.")
+        return
+
+    workout = Workout(date=date, title=title, notes=notes)
+    workout_id = add_workout(db_path, workout)
+    print("Saved: " + str(Workout(date=date, title=title, notes=notes, workout_id=workout_id)))
