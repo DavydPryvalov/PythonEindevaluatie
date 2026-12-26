@@ -46,3 +46,16 @@ def handle_add_workout(db_path):
     workout = Workout(date=date, title=title, notes=notes)
     workout_id = add_workout(db_path, workout)
     print("Saved: " + str(Workout(date=date, title=title, notes=notes, workout_id=workout_id)))
+    
+def handle_list_workouts(db_path):
+    workouts = get_all_workouts(db_path)
+    if not workouts:
+        print("No workouts found.")
+        return
+
+    for workout in workouts:
+        print(str(workout))
+        exercises = get_exercises_for_workout(db_path, workout.id)
+        for ex in exercises:
+            print("   " + str(ex))
+            
