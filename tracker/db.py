@@ -1,10 +1,16 @@
 import os
+import sqlite3
 from tracker.models import Workout, Exercise
+
 
 def get_connection(db_path):
     folder = os.path.dirname(db_path)
     if folder:
         os.makedirs(folder, exist_ok=True)
+
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
         
 
 def init_db(db_path):
